@@ -17,8 +17,8 @@
     </p>
 
     <p>
-      Neste exemplo, o componente <code>UserCardComponent</code> tem a única
-      responsabilidade de <strong>exibir os dados do usuário</strong> na
+      Neste exemplo, o componente <code>SSingleResponsability</code> tem a única
+      responsabilidade de <strong>exibir o perfil do usuário</strong> na
       interface.
     </p>
 
@@ -30,6 +30,14 @@
       <li>
         O serviço <code>LoggerService</code> é responsável por
         <strong>registrar logs</strong> no console.
+      </li>
+      <li>
+        O serviço <code>UserFormatterService</code> é responsável por
+        <strong>formatar</strong> o usuário para exibição.
+      </li>
+      <li>
+        O serviço <code>UserProfileService</code> é responsável por
+        <strong>coordenar</strong> esses passos.
       </li>
     </ul>
 
@@ -44,8 +52,8 @@
     </blockquote>
   </div>
 
-  <h2>User Info</h2>
-  <p><strong>ID:</strong> {{ user.id }}</p>
-  <p><strong>Name:</strong> {{ user.name }}</p>
-  <p><strong>Email:</strong> {{ user.email }}</p>
+  <app-code-comparison [before]="before" [after]="after" />
+
+  <h2>Perfil do usuário</h2>
+  <p>{{ profile }}</p>
 </div>

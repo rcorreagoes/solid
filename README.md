@@ -1,6 +1,16 @@
 # Solid
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.0.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.0 and currently runs on Angular 22.
+
+Each route demonstrates one SOLID principle, with a before/after comparison and a working example:
+
+| Route  | Principle             | What to look at |
+| ------ | --------------------- | --------------- |
+| `/srp` | Single Responsibility | Fetching, formatting and logging live in separate classes; the component only displays. |
+| `/ocp` | Open/Closed           | Add a discount in `discount.providers.ts`; the component stays unchanged. |
+| `/lsp` | Liskov Substitution   | `shape.spec.ts` runs the same contract against every shape. |
+| `/isp` | Interface Segregation | Each function in `office.ts` asks only for the capability it uses. |
+| `/dip` | Dependency Inversion  | The component depends on `MessageService`; `message.providers.ts` picks the implementations. |
 
 ## Development server
 
@@ -38,7 +48,7 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 ## Running unit tests
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+To execute unit tests with the [Vitest](https://vitest.dev) test runner, use the following command:
 
 ```bash
 ng test

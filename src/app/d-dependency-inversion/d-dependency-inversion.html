@@ -34,17 +34,23 @@
     <p>Duas classes implementam essa interface:</p>
     <ul>
       <li><strong>EmailService</strong></li>
-      <li><strong>SMSService</strong></li>
+      <li><strong>SmsService</strong></li>
     </ul>
 
     <p>
-      Uma classe de alto nível (nosso componente) consome a interface, e não
-      sabe nem se está enviando por e-mail ou SMS.
+      Uma classe de alto nível (nosso componente) recebe as implementações por
+      injeção e não sabe se está enviando por e-mail ou SMS. A escolha fica em
+      <code>message.providers.ts</code>.
     </p>
   </div>
 
+  <app-code-comparison [before]="before" [after]="after" />
+
   <h3>✔️ Resultado prático:</h3>
 
-  <p><strong>Serviço de e-mail:</strong> {{ emailResult }}</p>
-  <p><strong>Serviço de SMS:</strong> {{ smsResult }}</p>
+  <div class="results">
+    @for (result of results; track result.channel) {
+      <p><strong>{{ result.channel }}:</strong> {{ result.text }}</p>
+    }
+  </div>
 </div>

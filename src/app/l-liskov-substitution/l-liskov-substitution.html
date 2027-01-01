@@ -19,8 +19,8 @@
       </strong>
       Em outras palavras:
       <strong
-        >"Objetos de uma classe derivada devem poder ser substituídos por
-        objetos da classe base sem alterar o comportamento correto do programa."
+        >"Objetos da classe base devem poder ser substituídos por objetos de
+        uma classe derivada sem alterar o comportamento correto do programa."
       </strong>
     </p>
 
@@ -34,8 +34,9 @@
     <h3>🧪 Exemplo Prático:</h3>
 
     <p>
-      Criamos uma interface <code>Shape</code> com um método
-      <code>getArea()</code>. Em seguida, implementamos duas formas:
+      Criamos uma interface <code>Shape</code> com os métodos
+      <code>getArea()</code> e <code>scale()</code>. Em seguida, implementamos
+      três formas:
     </p>
     <ul>
       <li>
@@ -46,28 +47,34 @@
         <strong>Square</strong>: calcula a área com base em
         <code>side × side</code>
       </li>
+      <li>
+        <strong>Circle</strong>: calcula a área com base em
+        <code>π × radius²</code>
+      </li>
     </ul>
 
     <p>
       O componente trabalha com uma lista de <code>Shape</code> sem precisar
-      saber se está lidando com um <code>Rectangle</code> ou
-      <code>Square</code>. Todas as formas respeitam o contrato da interface,
-      demonstrando que
+      saber qual forma está usando. O contrato vai além dos tipos: ampliar uma
+      forma por um fator multiplica a área pelo quadrado dele e não altera a
+      original. Os mesmos testes verificam isso em todas as formas, demonstrando
+      que
       <strong
-        >ambas podem ser substituídas pela classe base sem comprometer o
-        sistema</strong
+        >qualquer uma pode ocupar o lugar de <code>Shape</code> sem
+        comprometer o sistema</strong
       >.
     </p>
   </div>
+
+  <app-code-comparison [before]="before" [after]="after" />
+
+  <h3>✔️ Áreas calculadas:</h3>
+  <ul class="results">
+    @for (result of results; track result.name) {
+      <li>
+        {{ result.name }}: área {{ result.area | number: '1.2-2' }}; com o dobro do tamanho,
+        {{ result.doubledArea | number: '1.2-2' }}
+      </li>
+    }
+  </ul>
 </div>
-
-<h3>✔️ Resultado abaixo:</h3>
-<p>
-  As áreas de formas diferentes são calculadas de maneira correta, provando que
-  o princípio foi respeitado:
-</p>
-
-<h3>Áreas calculadas:</h3>
-<ul>
-  <li *ngFor="let shape of shapes">Área: {{ shape.getArea() }}</li>
-</ul>

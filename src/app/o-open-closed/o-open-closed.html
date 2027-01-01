@@ -18,24 +18,28 @@
     <p>
       Neste exemplo, usamos a interface <code>DiscountStrategy</code> para
       definir o comportamento de estratégias de desconto. Assim, podemos
-      adicionar novas estratégias (ex: desconto para estudantes) sem alterar o
-      componente principal.
+      adicionar novas estratégias sem alterar o componente principal. O desconto
+      para estudantes foi incluído exatamente assim.
     </p>
 
     <ul>
       <li><code>RegularDiscount</code> aplica 10%</li>
       <li><code>PremiumDiscount</code> aplica 25%</li>
+      <li><code>StudentDiscount</code> aplica 50%</li>
     </ul>
 
     <p>
-      O componente <code>DiscountComponent</code> não precisa ser alterado para
-      suportar novas regras — basta criar novas implementações.
+      O componente <code>OOpenClosed</code> não precisa ser alterado para
+      suportar novas regras — basta criar a classe e registrá-la em
+      <code>discount.providers.ts</code>.
     </p>
 
     <blockquote style="margin-top: 12px; font-style: italic; color: #555">
       ✨ Cresça seu sistema sem quebrar o que já funciona.
     </blockquote>
   </div>
+  <app-code-comparison [before]="before" [after]="after" />
+
   <h2>Calculadora de Desconto</h2>
 
   <label
@@ -46,11 +50,13 @@
   <label
     >Tipo de cliente:
     <select [(ngModel)]="selectedStrategy">
-      <option *ngFor="let strategy of strategies" [ngValue]="strategy">
-        {{ strategy.label }}
-      </option>
+      @for (strategy of strategies; track strategy) {
+        <option [ngValue]="strategy">{{ strategy.label }}</option>
+      }
     </select>
   </label>
 
-  <p><strong>Preço final:</strong> {{ finalPrice | currency:'BRL' }}</p>
+  <p class="final-price">
+    <strong>Preço final:</strong> {{ finalPrice() | currency: 'BRL' }}
+  </p>
 </div>

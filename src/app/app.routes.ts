@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { messageProviders } from './d-dependency-inversion/message.providers';
+import { discountProviders } from './o-open-closed/discount.providers';
 
 export const routes: Routes = [
   {
@@ -10,6 +12,7 @@ export const routes: Routes = [
   },
   {
     path: 'ocp',
+    providers: discountProviders,
     loadComponent: () =>
       import('./o-open-closed/o-open-closed').then((m) => m.OOpenClosed),
   },
@@ -29,6 +32,7 @@ export const routes: Routes = [
   },
   {
     path: 'dip',
+    providers: messageProviders,
     loadComponent: () =>
       import('./d-dependency-inversion/d-dependency-inversion').then(
         (m) => m.DDependencyInversion
@@ -36,7 +40,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    redirectTo: 'ssr',
+    redirectTo: 'srp',
     pathMatch: 'full',
   },
 ];

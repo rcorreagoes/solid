@@ -41,10 +41,21 @@
         <code>Scanner</code>
       </li>
     </ul>
+
+    <p>
+      Quem usa os dispositivos também pede só o necessário:
+      <code>printDocument()</code> recebe um <code>Printer</code>,
+      <code>scanDocument()</code> recebe um <code>Scanner</code> e
+      <code>copyDocument()</code> exige os dois.
+    </p>
   </div>
 
-  <h3>✔️ Exemplo prático:</h3>
+  <app-code-comparison [before]="before" [after]="after" />
 
-  <p><strong>Impressora Simples:</strong> {{ printMessage }}</p>
-  <p><strong>Multifuncional - Scanner:</strong> {{ scanMessage }}</p>
+  <h3>✔️ Resultado prático:</h3>
+
+  <p><strong>Impressora simples:</strong> {{ simplePrint }}</p>
+  <p><strong>Multifuncional - impressão:</strong> {{ multiFunctionPrint }}</p>
+  <p><strong>Multifuncional - scanner:</strong> {{ multiFunctionScan }}</p>
+  <p><strong>Multifuncional - cópia:</strong> {{ multiFunctionCopy }}</p>
 </div>

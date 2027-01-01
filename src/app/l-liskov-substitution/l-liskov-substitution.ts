@@ -1,19 +1,28 @@
-import { CommonModule } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { Rectangle, Shape, Square } from './shape';
+import { CodeComparison } from '../code-comparison/code-comparison';
+import { AFTER, BEFORE } from './l-liskov-substitution.examples';
+import { Circle, Rectangle, Shape, Square } from './shape';
 
 @Component({
-  standalone: true,
   selector: 'app-l-liskov-substitution',
-  imports: [CommonModule],
+  imports: [CodeComparison, DecimalPipe],
   templateUrl: './l-liskov-substitution.html',
   styleUrl: './l-liskov-substitution.scss',
 })
 export class LLiskovSubstitution {
-  shapes: Shape[] = [
+  protected readonly before = BEFORE;
+  protected readonly after = AFTER;
+
+  private readonly shapes: readonly Shape[] = [
     new Rectangle(4, 5),
     new Square(6),
-    new Rectangle(3, 3),
-    new Square(2),
+    new Circle(2),
   ];
+
+  protected readonly results = this.shapes.map((shape) => ({
+    name: shape.name,
+    area: shape.getArea(),
+    doubledArea: shape.scale(2).getArea(),
+  }));
 }

@@ -1,26 +1,22 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { DiscountStrategy } from './discount-strategy';
-import { PremiumDiscount } from './premium-discount.strategy';
-import { RegularDiscount } from './regular-discount.strategy';
+import { CodeComparison } from '../code-comparison/code-comparison';
+import { DISCOUNT_STRATEGIES } from './discount-strategy';
+import { AFTER, BEFORE } from './o-open-closed.examples';
 
 @Component({
-  standalone: true,
   selector: 'app-o-open-closed',
-  imports: [CommonModule, FormsModule],
+  imports: [CodeComparison, CurrencyPipe, FormsModule],
   templateUrl: './o-open-closed.html',
   styleUrl: './o-open-closed.scss',
 })
 export class OOpenClosed {
-  price = 100;
-  strategies: DiscountStrategy[] = [
-    new RegularDiscount(),
-    new PremiumDiscount(),
-  ];
-  selectedStrategy = this.strategies[0];
+  protected readonly before = BEFORE;
+  protected readonly after = AFTER;
 
-  get finalPrice(): number {
-    return this.selectedStrategy.getDiscount(this.price);
-  }
+  protected readonly strategies = inject(DISCOUNT_STRATEGIES);
+  protected readonly price = signal(100);
+  protected readonly selectedStrategy = signal(this.strategies[0]);
+  protected readonly finalPrice = computed(() => this.selectedStrategy().apply(this.price()));
 }
